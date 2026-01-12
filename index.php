@@ -16,25 +16,27 @@ $school = new School(DATA);
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Iskolai Névsor</h1>
-        
-        <nav class="menu">
-            <a href="?action=all" class="menu-btn">Teljes névsor</a>
-            <a href="?action=classes" class="menu-btn">Osztályok listája</a>
-        </nav>
+<div class="container">
+    <h1>Iskolai Névsor</h1>
 
-        <main class="content">
-            <?php if (isset($_GET['action'])): ?>
-                <?php if ($_GET['action'] === 'student' && isset($_GET['class']) && isset($_GET['id'])): ?>
-                    <?= $school->displayStudent($_GET['class'], (int)$_GET['id']) ?>
-                <?php elseif ($_GET['action'] === 'all'): ?>
-                    <?= $school->displayAllStudents() ?>
-                <?php elseif ($_GET['action'] === 'classes'): ?>
-                    <?= $school->displayClassesMenu() ?>
-                <?php endif; ?>
+    <nav class="menu">
+        <a href="?action=all" class="menu-btn">Teljes névsor</a>
+        <a href="?action=classes" class="menu-btn">Osztályok listája</a>
+    </nav>
+
+    <main class="content">
+        <?php if (isset($_GET['action'])): ?>
+            <?php if ($_GET['action'] === 'student' && isset($_GET['class'], $_GET['id'])): ?>
+                <?= $school->displayStudent($_GET['class'], (int)$_GET['id']) ?>
+            <?php elseif ($_GET['action'] === 'all'): ?>
+                <?= $school->displayAllStudents() ?>
+            <?php elseif ($_GET['action'] === 'classes'): ?>
+                <?= $school->displayClassesMenu() ?>
+            <?php elseif ($_GET['action'] === 'class' && isset($_GET['name'])): ?>
+                <?= $school->displaySingleClass($_GET['name']) ?>
             <?php endif; ?>
-        </main>
-    </div>
+        <?php endif; ?>
+    </main>
+</div>
 </body>
 </html>

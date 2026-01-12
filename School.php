@@ -22,7 +22,7 @@ class School
     public function displayAllStudents(): string
     {
         $html = '<h2>Teljes iskolai névsor</h2>';
-        foreach ($this->classes as $className => $class) {
+        foreach ($this->classes as $class) {
             $html .= $class->displayClass();
         }
         return $html;
@@ -35,19 +35,27 @@ class School
             $html .= sprintf(
                 '<div class="class-card">
                     <h3>%s (%d fő)</h3>
-                    <a href="?action=all" class="btn-secondary">Névsor</a>
+                    <a href="?action=class&name=%s" class="btn-secondary">Névsor</a>
                 </div>',
                 $className,
-                count($class->getStudents())
+                count($class->getStudents()),
+                $className
             );
         }
-        $html .= '</div>';
-        return $html;
+        return $html . '</div>';
+    }
+
+    public function displaySingleClass(string $className): string
+    {
+        if (!isset($this->classes[$className])) {
+            return '<p class="error">Osztály nem található.</p>';
+        }
+        return $this->classes[$className]->displayClass(true);
     }
 
     public function displayStudent(string $className, int $studentId): string
     {
-        return $this->classes[$className]->displayStudent($studentId) ?? 
-               '<p class="error">Tanuló nem található.</p>';
+        return $this->classes[$className]->displayStudent($studentId)
+            ?? '<p class="error">Tanuló nem található.</p>';
     }
 }

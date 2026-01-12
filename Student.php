@@ -6,7 +6,6 @@ class Student
 {
     private string $lastName;
     private string $firstName;
-    private bool $isMale;
     private array $grades;
 
     public function __construct(array $data)
@@ -18,10 +17,8 @@ class Student
     private function generateName(array $data): void
     {
         $this->lastName = $data['lastnames'][array_rand($data['lastnames'])];
-        $this->isMale = (bool) random_int(0, 1);
-        
-        $namesList = $this->isMale ? $data['firstnames']['men'] : $data['firstnames']['women'];
-        $this->firstName = $namesList[array_rand($namesList)];
+        $names = array_merge($data['firstnames']['men'], $data['firstnames']['women']);
+        $this->firstName = $names[array_rand($names)];
     }
 
     private function generateGrades(array $subjects): void
@@ -30,7 +27,6 @@ class Student
         foreach ($subjects as $subject) {
             $gradeCount = random_int(0, 5);
             $this->grades[$subject] = [];
-            
             for ($i = 0; $i < $gradeCount; $i++) {
                 $this->grades[$subject][] = random_int(1, 5);
             }
@@ -39,12 +35,7 @@ class Student
 
     public function getFullName(): string
     {
-        return sprintf('%s %s', $this->firstName, $this->lastName);
-    }
-
-    public function getGenderIcon(): string
-    {
-        return $this->isMale ? 'F' : 'N';
+        return $this->firstName . ' ' . $this->lastName;
     }
 
     public function getGrades(): array

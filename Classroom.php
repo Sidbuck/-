@@ -28,7 +28,7 @@ class ClassRoom
         return $this->students;
     }
 
-    public function displayClass(): string
+    public function displayClass(bool $single = false): string
     {
         $html = sprintf(
             '<section class="class-section">
@@ -43,19 +43,22 @@ class ClassRoom
                 '<div class="student-card">
                     <div class="student-header">
                         <span class="student-name">%s</span>
-                        <span class="gender">%s</span>
                     </div>
                     <a href="?action=student&class=%s&id=%d" class="btn-primary">Jegyek</a>
                 </div>',
                 $student->getFullName(),
-                $student->getGenderIcon(),
                 $this->name,
                 $index
             );
         }
 
-        $html .= '</div></section>';
-        return $html;
+        $html .= '</div>';
+
+        if ($single) {
+            $html .= '<a href="?action=classes" class="btn-back">Vissza</a>';
+        }
+
+        return $html . '</section>';
     }
 
     public function displayStudent(int $studentId): ?string
@@ -66,7 +69,7 @@ class ClassRoom
 
         $student = $this->students[$studentId];
         $gradesHtml = '';
-        
+
         foreach ($student->getGrades() as $subject => $grades) {
             $avg = count($grades) > 0 ? array_sum($grades) / count($grades) : 0;
             $gradesHtml .= sprintf(
@@ -94,11 +97,12 @@ class ClassRoom
                     </thead>
                     <tbody>%s</tbody>
                 </table>
-                <a href="?action=all" class="btn-back">Vissza</a>
+                <a href="?action=class&name=%s" class="btn-back">Vissza</a>
             </section>',
             $student->getFullName(),
             $this->name,
-            $gradesHtml
+            $gradesHtml,
+            $this->name
         );
     }
 }
